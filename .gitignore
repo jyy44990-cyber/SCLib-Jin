@@ -1,0 +1,19 @@
+# 构建产物
+build/
+*.apk
+*.idsig
+
+# 依赖 / 生成物（由 tools/bootstrap.py 下载或生成，不入库）
+deps/
+mdc-jars/
+res_mdc/
+lib/
+jni/
+assets/ddddocr.onnx
+assets/dddd_charset.txt
+
+# 杂项
+dataset/
+*.log
+.idea/
+.DS_Store
