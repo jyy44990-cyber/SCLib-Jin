@@ -24,7 +24,7 @@ jobs:
         run: python3 tools/bootstrap.py
 
       - name: Build APK
-        run: ./build.sh
+        run: bash build.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
