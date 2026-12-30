@@ -1,0 +1,33 @@
+name: build-apk
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install aapt / python3
+        run: sudo apt-get update && sudo apt-get install -y aapt python3
+
+      - name: Fetch dependencies (SDK jars, Material, onnxruntime, ddddocr model)
+        run: python3 tools/bootstrap.py
+
+      - name: Build APK
+        run: ./build.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCLib-Jin-apk
+          path: SCLib-Jin.apk
